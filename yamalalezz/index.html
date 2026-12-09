@@ -103,7 +103,7 @@ main,footer{position:relative;z-index:1}
 .star p{margin:0;font-weight:800;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
 .star small{unicode-bidi:plaintext}
 [dir=ltr] .ways div,[dir=ltr] .wh{text-align:left}
-.star small{font-weight:700;opacity:.75;margin-top:4px}
+.star small{font-weight:700;opacity:.75;margin-top:4px;white-space:pre-line;line-height:1.35}
 #pv{--w:min(440px,86vw);transition:transform 1s cubic-bezier(.6,-.25,.3,1),opacity 1s}
 #pv.fly{transform:translateY(-70vh) scale(.15) rotate(144deg);opacity:0}
 #pv .ph{opacity:.5;font-weight:600}
@@ -144,8 +144,8 @@ main,footer{position:relative;z-index:1}
 .tile:nth-child(3n+2){transform:translateY(22px)}
 .tile:hover .sw,.tile:focus-visible .sw{filter:drop-shadow(0 0 26px rgba(232,199,122,.75))}
 .tile .star{--w:min(230px,72vw)}
-.tile .star p{font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.tile .star small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile .star p{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .star small{font-size:11px;max-width:100%;overflow:hidden}
 .tile.dim{opacity:.18}
 .tile.new{animation:land 1.6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes land{0%{opacity:0;transform:translateY(-120px) scale(1.8) rotate(-72deg)}70%{opacity:1}100%{transform:none}}
@@ -256,7 +256,7 @@ $('ideas').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(
 function prev(){const t=$('mt').value.trim(),n=$('mn').value.trim();
   $('pstar').style.setProperty('--c',K[kind].c);
   $('pt').textContent=t||T('ph');$('pt').classList.toggle('ph',!t);$('pt').style.fontSize=fs(t.length)+'px';
-  $('pn').textContent=(n||T('nm'))+' · '+role($('mr').value);$('pn').style.fontSize='13px';
+  $('pn').textContent=(n||T('nm'))+'\n'+role($('mr').value);$('pn').style.fontSize='13px';
   $('mc').textContent=AR($('mt').value.length)+' / 140';$('wErr').textContent=''}
 ['mt','mn','mr'].forEach(id=>$(id).addEventListener('input',prev));
 $('send').addEventListener('click',async()=>{
@@ -272,7 +272,7 @@ $('send').addEventListener('click',async()=>{
 
 /* wall */
 const visible=()=>msgs.filter(m=>m.text).sort((a,b)=>b.ts-a.ts);
-function starHTML(m,small){return '<div class="sw"><div class="star" style="--c:'+(K[m.kind]?.c||'#E8C77A')+'"><div class="tx"><p'+(small?'':' style="font-size:'+fs(m.text.length)+'px"')+'>'+esc(m.text)+'</p><small>'+esc(m.name)+' · '+esc(role(m.role))+'</small></div></div></div>'}
+function starHTML(m,small){return '<div class="sw"><div class="star" style="--c:'+(K[m.kind]?.c||'#E8C77A')+'"><div class="tx"><p'+(small?'':' style="font-size:'+fs(m.text.length)+'px"')+'>'+esc(m.text)+'</p><small>'+esc(m.name)+'\n'+esc(role(m.role))+'</small></div></div></div>'}
 function renderWall(){
   const list=visible();$('sCount').textContent=T('sub');$('wCount').textContent=list.length?'('+AR(list.length)+')':'';
   $('empty').hidden=list.length>0;
@@ -282,7 +282,7 @@ function renderWall(){
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b){stopTour();openRead(+b.dataset.i)}});
 function openRead(i){const list=visible();if(!list.length)return;cur=(i+list.length)%list.length;const m=list[cur];
   $('ok').textContent=K[m.kind]?.t||'';$('ok').style.color=K[m.kind]?.c;
-  $('ostar').style.setProperty('--c',K[m.kind]?.c||'#E8C77A');$('ot').textContent=m.text;$('ot').style.fontSize=(fs(m.text.length)+1)+'px';$('on').textContent=m.name+' · '+role(m.role);$('on').style.fontSize='14px';
+  $('ostar').style.setProperty('--c',K[m.kind]?.c||'#E8C77A');$('ot').textContent=m.text;$('ot').style.fontSize=(fs(m.text.length)+1)+'px';$('on').textContent=m.name+'\n'+role(m.role);$('on').style.fontSize='14px';
   $('ov').classList.add('on')}
 function closeRead(){$('ov').classList.remove('on');cur=-1}
 function step(d){const list=visible();if(!list.length)return;let i=cur<0?(d>0?-1:0):cur;for(let n=0;n<list.length;n++){i=(i+d+list.length)%list.length;if(filter==='all'||list[i].kind===filter)break}openRead(i)}
