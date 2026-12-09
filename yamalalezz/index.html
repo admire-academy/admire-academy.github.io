@@ -156,6 +156,7 @@ main,footer{position:relative;z-index:1}
     <div><h2 data-t="wall">جدارية يا مال العز</h2><div class="sub" id="sCount">كل نجمة رسالة من القلب</div></div>
     <div class="tools">
       <div class="tools filt" role="group" aria-label="تصفية الرسائل"><button class="ghost" data-f="all" aria-pressed="true" data-t="fAll">الكل</button><button class="ghost" data-f="thanks" data-t="fT">شكر</button><button class="ghost" data-f="pride" data-t="fP">فخر</button><button class="ghost" data-f="dua" data-t="fD">دعاء</button></div>
+      <button class="ghost" data-go="welcome" data-t="home">→ الرئيسية</button>
       <button class="ghost" id="tour">عرض تلقائي</button>
       <button class="btn" data-go="write" data-t="add">أضف رسالتك</button>
     </div>
@@ -210,7 +211,7 @@ const D={en:{h1:'From the Heart to the Guardians of Our Nation..<span>A space fo
  w1:'Write a word of thanks.',w2:'Share a word of pride.',w3:'Offer them a sincere prayer.',add:'Add your message',browse:'Browse the wall',
  wh2:'Write your message from the heart',hint:'A few sincere words are enough. Your message will live inside a star on the Ya Mal Al-Ezz wall.',
  k1:'Thank-you message',k2:'Word of pride',k3:'Sincere prayer',lmt:'Your message',lmn:'First name',lmr:'You are',
- send:'Add my star to the wall',back:'Back',cap:'Preview: this is how your star will appear on the wall',
+ send:'Add my star to the wall',back:'Back',home:'← Home',cap:'Preview: this is how your star will appear on the wall',
  wall:'Ya Mal Al-Ezz Wall',fAll:'All',fT:'Thanks',fP:'Pride',fD:'Prayer',empty:'The wall is waiting for its first star. Be the first to light it up.',
  e1:'Our words may be simple, but they carry deep meanings of loyalty and appreciation.',e2:'Share your message and leave your mark on a wall that unites us in pride.',e3:'Ya Mal Al-Ezz.. We are proud of you, and grateful for your dedication.',
  prev:'Previous',next:'Next',close:'Close'}};
@@ -236,14 +237,14 @@ $('bg').innerHTML=Array.from({length:70},(_,i)=>'<i style="top:'+((i*37)%100)+'%
 /* views */
 const V=['welcome','write','wall'];
 function show(){
-  let v=V.includes(curView)?curView:'welcome';
+  let v=location.hash.slice(1);if(!V.includes(v))v='welcome';
   V.forEach(x=>{const el=$('v-'+x);if(x===v){el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')))}else{el.hidden=true;el.classList.remove('in')}});
   if(v!=='wall'){closeRead();stopTour()}
   if(v==='write'){$('pv').classList.remove('fly');prev()}
   window.scrollTo({top:0});
 }
-let curView='welcome';
-const go=v=>{curView=v;show()};
+const go=v=>{if(location.hash==='#'+v)show();else location.hash=v};
+addEventListener('hashchange',show);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
 /* write */
