@@ -245,6 +245,10 @@ main,footer{position:relative;z-index:1}
 .shot{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:rgba(255,255,255,.05);font-size:13px;color:var(--mute);text-decoration:none}
 .shot img,.shot .noimg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#091B1D;display:grid;place-items:center}
 .shot b{color:var(--ink);font-size:15px}
+.pubsh{margin-top:30px}.pubsh h3{font-size:clamp(24px,2.6vw,34px);font-weight:900;margin-bottom:14px}
+button.shot{border:0;min-height:0;text-align:start;cursor:zoom-in;font-weight:400;border-radius:16px}
+.shot.off{opacity:.45}
+.shot .tg{margin-top:4px;min-height:38px;padding:4px 10px;font-size:13px}
 @media(max-width:820px){.share{grid-template-columns:1fr}}
 </style>
 <section class="view galv" id="v-gallery" hidden>
@@ -272,7 +276,7 @@ main,footer{position:relative;z-index:1}
     <div>
       <h3 data-t="shH">شاركنا صورة جهازك</h3>
       <p class="hint" data-t="shP">بعد ما تعيّن تصميم الحملة خلفيةً لجوالك أو اللابتوب أو الجهاز اللوحي أو الكمبيوتر، صوّر الشاشة وأرسلها لنا؛ لتكون مشاركتك في حملة «يا مال العز».</p>
-      <div class="note" data-t="shN">🔒 الصورة تصل إلى إدارة المدرسة فقط ولا تُعرض للعامة. تأكد قبل الإرسال أنها لا تُظهر إشعارات أو أرقامًا أو معلومات خاصة.</div>
+      <div class="note" data-t="shN">📸 ستظهر صورتك مع اسمك الأول وصفتك لجميع زوار الجدارية. تأكد قبل الإرسال أنها لا تُظهر إشعارات أو أرقامًا أو معلومات خاصة.</div>
     </div>
     <div>
       <label class="pick" id="shPick"><input type="file" id="shFile" accept="image/*" hidden><span id="shPv"><b data-t="shPick">اضغط لاختيار الصورة</b><br><span data-t="shPick2">لقطة شاشة أو صورة للجهاز</span></span></label>
@@ -284,6 +288,10 @@ main,footer{position:relative;z-index:1}
       <button class="btn" id="shSend" data-t="shSend">إرسال الصورة</button>
       <div id="shMsg" role="status"></div>
     </div>
+  </div>
+  <div class="pubsh">
+    <h3 data-t="shWH">مشاركاتكم</h3>
+    <div class="shots" id="pubGrid"></div>
   </div>
   <div class="act" style="margin-top:28px;justify-content:center;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" data-go="welcome" data-t="home">→ الرئيسية</button><button class="ghost" data-go="wall" data-t="browse">تصفّح الجدارية</button></div>
 </section>
@@ -306,7 +314,7 @@ main,footer{position:relative;z-index:1}
     </div>
     <div class="card">
       <h2>صور أجهزة المشاركين</h2>
-      <p class="hint" id="shTot">الصور خاصة بك ولا تظهر للزوار.</p>
+      <p class="hint" id="shTot">الصور تظهر للزوار، ويمكنك إخفاء أي صورة.</p>
       <div class="row" style="margin-bottom:14px"><a class="btn" id="shFolder" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:10px 24px;border-radius:999px;font-weight:700">فتح المجلد وتنزيل كل الصور</a><button class="ghost" id="shRe">تحديث</button></div>
       <div class="shots" id="shGrid"></div>
       <div class="row" style="margin-top:12px"><button class="ghost" id="shMore" hidden>عرض المزيد</button></div>
@@ -320,6 +328,10 @@ main,footer{position:relative;z-index:1}
   </div>
 </section>
 
+<div class="gv" id="sv" role="dialog" aria-modal="true" aria-labelledby="svT">
+  <div class="bar"><div class="ttl" id="svT"></div><div class="gacts"><button class="ghost" id="svX" data-t="close">إغلاق</button></div></div>
+  <div class="stage2" id="svS"></div><div class="bot"></div>
+</div>
 <div class="gv" id="gv" role="dialog" aria-modal="true" aria-labelledby="gvT">
   <div class="bar"><div class="ttl" id="gvT"></div><div class="gacts"><button class="ghost" id="gvP" data-t="prev">السابقة</button><button class="ghost" id="gvN" data-t="next">التالية</button><button class="ghost" id="gvX" data-t="close">إغلاق</button></div></div>
   <div class="stage2" id="gvS"></div>
@@ -549,7 +561,7 @@ function renderAdm(){
   fixAspect(g);
 }
 function galShow(v){
-  if(v==='gallery'){renderGal();loadGal().then(renderGal).catch(()=>{if(!gal)$('gGrid').innerHTML='<div class="gempty">'+gt('net')+'</div>'})}
+  if(v==='gallery'){renderGal();loadPub();loadGal().then(renderGal).catch(()=>{if(!gal)$('gGrid').innerHTML='<div class="gempty">'+gt('net')+'</div>'})}
   if(v==='admin'){try{aPinV=sessionStorage.getItem('gal_pin')||''}catch(e){}$('aLogin').hidden=!!aPinV;$('aPanel').hidden=!aPinV;if(aPinV){renderAdm();loadGal().then(renderAdm).catch(()=>{});loadShots()}}
 }
 $('gTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(b){gCat=b.dataset.gc;renderGal()}});
@@ -606,7 +618,7 @@ $('lang').addEventListener('click',()=>setTimeout(()=>{renderGal();if($('gv').cl
 
 /* صور أجهزة المشاركين */
 Object.assign(D.en,{shH:'Share a photo of your device',shP:'After setting a campaign design as the wallpaper of your phone, laptop, tablet or computer, take a photo of the screen and send it to us as your participation in the “Ya Mal Al-Ezz” campaign.',
- shN:'🔒 The photo goes to the school administration only and is not shown publicly. Before sending, make sure it shows no notifications, numbers or private information.',
+ shN:'📸 Your photo will appear with your first name and role to all visitors of the wall. Before sending, make sure it shows no notifications, numbers or private information.',shWH:'Your participations',shEmpty:'Be the first to share a photo of your device 🌟',
  shPick:'Tap to choose a photo',shPick2:'A screenshot or a photo of the device',shDev:'Device',shSend:'Send photo'});
 const DEV_EN={'جوال':'Phone','لابتوب':'Laptop','جهاز لوحي':'Tablet','كمبيوتر مكتبي':'Desktop computer'};
 const SHT={ar:{noimg:'اختر الصورة أولًا.',noname:'اكتب اسمك الأول.',sending:'جاري الإرسال…',ok:'وصلت صورتك، شكرًا لمشاركتك 🌟',bad:'تعذّر قراءة الصورة، جرّب صورة أخرى.',er:'تعذّر الإرسال، حاول مرة أخرى.'},
@@ -624,21 +636,42 @@ $('shSend').addEventListener('click',async()=>{
   const name=$('shN2').value.trim();if(!name){m.textContent=sht('noname');$('shN2').focus();return}
   b.disabled=true;m.className='';m.textContent=sht('sending');
   try{await post({action:'shot',name,role:$('shR').value,device:$('shD').value,mime:'image/jpeg',data:shBlob.big.split(',')[1],thumb:shBlob.th});
-    m.className='ok';m.textContent=sht('ok');shBlob=null;$('shFile').value='';$('shPv').innerHTML='<b>'+esc(D.en&&L==='en'?D.en.shPick:'اضغط لاختيار الصورة')+'</b>'}
+    m.className='ok';m.textContent=sht('ok');setTimeout(loadPub,600);shBlob=null;$('shFile').value='';$('shPv').innerHTML='<b>'+esc(D.en&&L==='en'?D.en.shPick:'اضغط لاختيار الصورة')+'</b>'}
   catch(e){m.className='er';m.textContent=(L==='ar'&&e.message&&e.message!=='Failed to fetch')?e.message:sht('er')}
   b.disabled=false});
 let shPage=0;
 async function loadShots(more){
   if(!aPinV)return;if(!more){shPage=0;$('shGrid').innerHTML='<div class="gempty">جاري التحميل…</div>'}
   try{const j=await post({action:'shots',pin:aPinV,page:shPage});
-    $('shFolder').href=j.folder;$('shTot').textContent='عدد الصور: '+j.total+' · خاصة بك ولا تظهر للزوار.';
-    const h=j.items.map(it=>'<a class="shot" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+(it.thumb?'<img src="'+esc(it.thumb)+'" alt="صورة من '+esc(it.name)+'" loading="lazy">':'<div class="noimg">صورة</div>')+'<b>'+esc(it.name)+'</b><span>'+esc(it.role)+' · '+esc(it.device)+'</span><span>'+new Date(it.ts).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'})+'</span></a>').join('');
+    $('shFolder').href=j.folder;$('shTot').textContent='عدد الصور: '+j.total+' · تظهر للزوار، ويمكنك إخفاء أي صورة.';
+    const h=j.items.map(it=>'<div class="shot'+(it.shown?'':' off')+'"><a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+(it.thumb?'<img src="'+esc(it.thumb)+'" alt="صورة من '+esc(it.name)+'" loading="lazy">':'<div class="noimg">صورة</div>')+'</a><b>'+esc(it.name)+'</b><span>'+esc(it.role)+' · '+esc(it.device)+'</span><span>'+new Date(it.ts).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'})+'</span><button class="'+(it.shown?'del':'ghost')+' tg" data-sid="'+esc(it.id)+'" data-show="'+(it.shown?0:1)+'">'+(it.shown?'إخفاء عن الزوار':'إظهار للزوار')+'</button></div>').join('');
     if(more)$('shGrid').insertAdjacentHTML('beforeend',h);else $('shGrid').innerHTML=h||'<div class="gempty">لم تصل صور بعد.</div>';
     $('shMore').hidden=!j.more}
   catch(e){$('shGrid').innerHTML='<div class="gempty">'+esc(e.message||'تعذّر التحميل')+'</div>'}}
 $('shRe').addEventListener('click',()=>loadShots());
+$('shGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-sid]');if(!b)return;b.disabled=true;b.textContent='…';
+  try{await post({action:'showShot',pin:aPinV,id:b.dataset.sid,show:b.dataset.show==='1'});const c=b.closest('.shot'),on=b.dataset.show==='1';c.classList.toggle('off',!on);b.dataset.show=on?'0':'1';b.className=(on?'del':'ghost')+' tg';b.textContent=on?'إخفاء عن الزوار':'إظهار للزوار'}
+  catch(err){b.textContent=err.message||'تعذّر'}b.disabled=false});
 $('shMore').addEventListener('click',()=>{shPage++;loadShots(true)});
 $('lang').addEventListener('click',()=>setTimeout(fillShSel,0));
+
+/* عرض مشاركات الأجهزة للجميع */
+let pub=[];
+const roleDev=it=>(L==='en'?(ROLE_EN[it.role]||it.role)+' · '+(DEV_EN[it.device]||it.device):it.role+' · '+it.device);
+function renderPub(){
+  const g=$('pubGrid');
+  g.innerHTML=pub.length?pub.map((it,i)=>'<button class="shot" data-p="'+i+'">'+(it.thumb?'<img src="'+esc(it.thumb)+'" alt="'+esc((L==='ar'?'صورة جهاز ':'Device photo by ')+it.name)+'" loading="lazy">':'<div class="noimg"></div>')+'<b>'+esc(it.name)+'</b><span>'+esc(roleDev(it))+'</span></button>').join(''):'<div class="gempty">'+(L==='en'?D.en.shEmpty:'كن أول من يشارك صورة جهازه 🌟')+'</div>';
+}
+function loadPub(){return fetch(API+'?action=shotsPublic&t='+Date.now()).then(r=>r.json()).then(j=>{if(Array.isArray(j)){pub=j;renderPub()}}).catch(()=>{})}
+$('pubGrid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const it=pub[+b.dataset.p];
+  $('svT').innerHTML=esc(it.name)+'<small style="direction:rtl">'+esc(roleDev(it))+'</small>';
+  $('svS').innerHTML='<img alt="'+esc(it.name)+'" src="'+(it.f?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(it.f)+'=w1600':esc(it.thumb))+'">';
+  const im=$('svS').querySelector('img');im.onerror=()=>{im.onerror=null;im.src=it.thumb};
+  $('sv').classList.add('on');document.body.style.overflow='hidden';$('svX').focus()});
+function closeSv(){if(!$('sv').classList.contains('on'))return;$('sv').classList.remove('on');$('svS').innerHTML='';document.body.style.overflow=''}
+$('svX').addEventListener('click',closeSv);addEventListener('hashchange',closeSv);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSv()});
+$('lang').addEventListener('click',()=>setTimeout(renderPub,0));
 
 function eqName(){const a=$('acAr'),e=$('acEn');e.style.letterSpacing='0px';const d=a.getBoundingClientRect().width-e.getBoundingClientRect().width;e.style.letterSpacing=Math.max(0,d/e.textContent.length)+'px'}
 applyLang();show();eqName();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqName);
