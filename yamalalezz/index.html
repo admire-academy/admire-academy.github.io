@@ -64,15 +64,14 @@ main,footer{position:relative;z-index:1}
   <div>
     <h1 data-t="h1">من القلب إلى حماة الوطن..<span>مساحة للوفاء والاعتزاز</span></h1>
     <div class="intro">
-      <p data-t="p1">في إطار مشاركتنا في حملة «يا مال العز» التي يطلقها برنامج «اعتزاز»، نفتح لكم مساحة تجمع كلمات الشكر، ورسائل الامتنان، ودعوات الخير لمنسوبي وزارة الدفاع وأسرهم.</p>
-      <p data-t="p2">ندعو أبناءنا وبناتنا وأولياء أمورنا الأعزاء للمشاركة في جدارنا الإلكتروني، وترك رسالة من القلب تعبّر عن مشاعر الفخر والتقدير والاعتزاز بعطائهم في خدمة الوطن وحماية أمنه.</p>
+      <p data-t="p1">في إطار مشاركتنا في حملة «يا مال العز» التي يطلقها برنامج «اعتزاز»، نضع بين أيديكم التصاميم المعتمدة للحملة؛ لتزيّنوا بها شاشات جوالاتكم وأجهزتكم، وتشاركونا صورها.</p>
     </div>
     <div class="ways">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="#E8C77A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-t="w1">اكتب كلمة شكر.</span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="#F4F1E6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span data-t="w2">شاركنا كلمة فخر.</span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="#A6E6C9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="w3">أهدهم دعوة صادقة.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#E8C77A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="w1">نزّل التصميم المعتمد.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#F4F1E6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span data-t="w2">اجعله خلفية لجوالك أو جهازك.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#A6E6C9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="w3">شاركنا صورة جهازك.</span></div>
     </div>
-    <div class="cta"><button class="btn" data-go="write" data-t="add">أضف رسالتك</button><button class="ghost" data-go="wall"><span data-t="browse">تصفّح الجدارية</span> <span id="wCount"></span></button><button class="ghost" data-go="gallery" data-t="gal">التصاميم المعتمدة</button></div>
+    <div class="cta"><button class="btn" data-go="gallery" data-t="gal">التصاميم المعتمدة</button><button class="ghost" id="goShare" data-t="shH">شاركنا صورة جهازك</button></div>
   </div>
 </section>
 
@@ -293,7 +292,7 @@ button.shot{border:0;min-height:0;text-align:start;cursor:zoom-in;font-weight:40
     <h3 data-t="shWH">مشاركاتكم</h3>
     <div class="shots" id="pubGrid"></div>
   </div>
-  <div class="act" style="margin-top:28px;justify-content:center;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" data-go="welcome" data-t="home">→ الرئيسية</button><button class="ghost" data-go="wall" data-t="browse">تصفّح الجدارية</button></div>
+  <div class="act" style="margin-top:28px;justify-content:center;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" data-go="welcome" data-t="home">→ الرئيسية</button></div>
 </section>
 
 <section class="view admv" id="v-admin" hidden>
@@ -358,8 +357,6 @@ footer{padding:40px 5vw 60px;text-align:center;border-top:1px solid rgba(255,255
 </style>
 <footer>
   <div class="end">
-    <p data-t="e1">فقد تكون كلماتنا بسيطة، لكنها تحمل معاني كبيرة من الوفاء والتقدير.</p>
-    <p data-t="e2">شاركنا رسالتك، واجعل لك أثرًا في جدار يجمعنا على الاعتزاز.</p>
     <div class="last" data-t="e3">يا مال العز.. بكم نفخر، ولعطائكم نمتن.</div>
   </div>
     <div id="mode" role="status"></div>
@@ -379,9 +376,10 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const AR=n=>String(n);
 let L='ar';try{if(localStorage.getItem('wall_lang')==='en')L='en'}catch(e){}
 const D={en:{h1:'From the Heart to the Guardians of Our Nation..<span>A space for loyalty and pride</span>',
- p1:'As part of our participation in the “Ya Mal Al-Ezz” campaign launched by the “Eatizaz” program, we open a space that gathers words of thanks, messages of gratitude, and heartfelt prayers for the personnel of the Ministry of Defense and their families.',
+ p1:'As part of our participation in the “Ya Mal Al-Ezz” campaign launched by the “Eatizaz” program, we offer you the approved campaign designs to decorate your phone and device screens, and to share photos of them with us.',
+ p1old:'As part of our participation in the “Ya Mal Al-Ezz” campaign launched by the “Eatizaz” program, we open a space that gathers words of thanks, messages of gratitude, and heartfelt prayers for the personnel of the Ministry of Defense and their families.',
  p2:'We invite our sons, daughters and dear parents to take part in our e-wall and leave a message from the heart that expresses pride, appreciation and esteem for their dedication to serving the nation and protecting its security.',
- w1:'Write a word of thanks.',w2:'Share a word of pride.',w3:'Offer them a sincere prayer.',add:'Add your message',browse:'Browse the wall',
+ w1:'Download the approved design.',w2:'Set it as your phone or device wallpaper.',w3:'Share a photo of your device.',add:'Add your message',browse:'Browse the wall',
  wh2:'Write your message from the heart',hint:'A few sincere words are enough. Your message will live inside a star on the Ya Mal Al-Ezz wall.',
  k1:'Thank-you message',k2:'Word of pride',k3:'Sincere prayer',lmt:'Your message',lmn:'First name',lmr:'You are',
  send:'Add my star to the wall',back:'Back',home:'← Home',cap:'Preview: this is how your star will appear on the wall',
@@ -408,7 +406,7 @@ const fs=n=>n>100?15:n>60?17:n>30?20:23;
 $('bg').innerHTML=Array.from({length:70},(_,i)=>'<i style="top:'+((i*37)%100)+'%;left:'+((i*61)%100)+'%;animation-delay:'+(i%7)*.6+'s"></i>').join('');
 
 /* views */
-const V=['welcome','write','wall','gallery','admin'];
+const V=['welcome','gallery','admin'];
 function show(){
   let v=location.hash.slice(1);if(!V.includes(v))v='welcome';
   V.forEach(x=>{const el=$('v-'+x);if(x===v){el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')))}else{el.hidden=true;el.classList.remove('in')}});
@@ -448,7 +446,7 @@ $('send').addEventListener('click',async()=>{
 const visible=()=>msgs.filter(m=>m.text).sort((a,b)=>b.ts-a.ts);
 function starHTML(m,small){return '<div class="sw"><div class="star" style="--c:'+(K[m.kind]?.c||'#E8C77A')+'"><div class="tx"><p'+(small?'':' style="font-size:'+fs(m.text.length)+'px"')+'>'+esc(m.text)+'</p><small>'+esc(m.name)+'\n'+esc(role(m.role))+'</small></div></div></div>'}
 function renderWall(){
-  const list=visible();$('sCount').textContent=T('sub');$('wCount').textContent=list.length?'('+AR(list.length)+')':'';
+  const list=visible();$('sCount').textContent=T('sub');
   $('empty').hidden=list.length>0;
   $('grid').innerHTML=list.map((m,i)=>'<button class="tile'+(filter!=='all'&&filter!==m.kind?' dim':'')+(m.id===newId?' new':'')+'" data-i="'+i+'" aria-label="'+esc((K[m.kind]?.t||'')+T('from')+m.name)+'">'+starHTML(m,1)+'</button>').join('');
   if(newId)setTimeout(()=>{newId=null},1800);
@@ -675,7 +673,7 @@ $('lang').addEventListener('click',()=>setTimeout(renderPub,0));
 
 function eqName(){const a=$('acAr'),e=$('acEn');e.style.letterSpacing='0px';const d=a.getBoundingClientRect().width-e.getBoundingClientRect().width;e.style.letterSpacing=Math.max(0,d/e.textContent.length)+'px'}
 applyLang();show();eqName();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqName);
-mode(T('load'));load();setInterval(()=>{if(document.visibilityState==='visible')load()},45000+Math.floor(Math.random()*15000));
+$('goShare').addEventListener('click',()=>{go('gallery');setTimeout(()=>$('share').scrollIntoView({behavior:'smooth',block:'start'}),450)});
 
 /* النشيد: يبدأ مع أول لمسة (المتصفحات تمنع التشغيل التلقائي) ويتذكر اختيار الزائر */
 (function(){const a=$('song'),b=$('snd');a.volume=.55;let off=false;try{off=localStorage.getItem('wall_snd')==='off'}catch(e){}
