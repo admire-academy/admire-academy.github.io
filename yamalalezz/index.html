@@ -71,7 +71,7 @@ main,footer{position:relative;z-index:1}
       <div><svg viewBox="0 0 24 24" fill="none" stroke="#F4F1E6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span data-t="w2">شاركنا كلمة فخر.</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="#A6E6C9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="w3">أهدهم دعوة صادقة.</span></div>
     </div>
-    <div class="cta"><button class="btn" data-go="write" data-t="add">أضف رسالتك</button><button class="ghost" data-go="wall"><span data-t="browse">تصفّح الجدارية</span> <span id="wCount"></span></button></div>
+    <div class="cta"><button class="btn" data-go="write" data-t="add">أضف رسالتك</button><button class="ghost" data-go="wall"><span data-t="browse">تصفّح الجدارية</span> <span id="wCount"></span></button><button class="ghost" data-go="gallery" data-t="gal">التصاميم المعتمدة</button></div>
   </div>
 </section>
 
@@ -166,6 +166,127 @@ main,footer{position:relative;z-index:1}
   <div class="empty" id="empty" hidden data-t="empty">الجدارية تنتظر أول نجمة. كن أول من يضيئها.</div>
 </section>
 
+<style>
+.galv,.admv{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) 4vw}
+.gtop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(18px,3vw,40px);align-items:start;margin-bottom:22px}
+.gtop h2{font-size:clamp(28px,3.6vw,46px);font-weight:900}
+.gtop .kick{color:var(--gold);font-weight:800;font-size:15px;letter-spacing:.3px;margin-bottom:6px}
+.about{margin-top:14px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(232,199,122,.3);color:var(--mute);font-size:17px}
+.about p{margin:0 0 8px}.about p:last-child{margin:0}
+.about b{color:var(--ink)}
+.howto{padding:16px 18px;border-radius:20px;background:rgba(232,199,122,.08);border:1px dashed rgba(232,199,122,.45);font-size:15px;color:var(--mute)}
+.howto h3{font-size:17px;color:var(--gold);margin-bottom:6px}
+.howto ol{margin:0;padding-inline-start:20px}.howto li{margin-bottom:4px}
+.gtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px;scrollbar-width:thin}
+.gtabs button{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 18px;font-size:16px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.16)}
+.gtabs button svg{width:22px;height:22px;flex:none}
+.gtabs button[aria-selected=true]{border-color:var(--gold);background:rgba(232,199,122,.15);color:var(--gold)}
+.gtabs .n{font-size:13px;opacity:.8;font-weight:500}
+.ggrid{display:grid;gap:26px 20px;align-items:end}
+.ggrid[data-c=phone]{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ggrid[data-c=tablet]{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.ggrid[data-c=desktop],.ggrid[data-c=screens]{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.gcard{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dev{position:relative;display:block;background:#0C0F10;box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08);cursor:zoom-in;padding:0;min-height:0;transition:transform .25s}
+.dev:hover{transform:translateY(-4px)}
+.dev img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.dev[data-c=phone]{border:7px solid #0C0F10;border-radius:26px;width:100%;max-width:190px}
+.dev[data-c=phone] img{border-radius:19px}
+.dev[data-c=tablet]{border:12px solid #0C0F10;border-radius:22px;width:100%}
+.dev[data-c=tablet] img{border-radius:8px}
+.dev[data-c=desktop]{border:9px solid #0C0F10;border-radius:10px;width:100%;margin-bottom:34px}
+.dev[data-c=desktop]::after{content:"";position:absolute;left:50%;bottom:-36px;width:34%;height:27px;transform:translateX(-50%);background:linear-gradient(#1B2224,#0C0F10);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:2px}
+.dev[data-c=screens]{border:5px solid #0C0F10;border-radius:6px;width:100%;margin-bottom:14px}
+.dev[data-c=screens]::after{content:"";position:absolute;left:8%;right:8%;bottom:-15px;height:10px;border-inline:4px solid #0C0F10}
+.dev .ph{aspect-ratio:var(--ar,9/16);display:grid;place-items:center;color:var(--mute);font-size:13px;background:#091B1D}
+.dev .tag{position:absolute;inset-inline-start:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.gmeta{min-height:1.4em;font-size:13px;color:var(--mute);direction:ltr;font-variant-numeric:tabular-nums}
+.gacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.gacts a,.gacts button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.gacts a{background:var(--gold);color:#1A2622}
+.gempty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 10px;border:1px dashed rgba(255,255,255,.18);border-radius:20px}
+.gv{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px;background:rgba(2,16,18,.94);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.gv.on{opacity:1;pointer-events:auto}
+.gv .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gv .ttl{font-weight:800}.gv .ttl small{display:block;font-weight:500;color:var(--mute);direction:ltr;text-align:start}
+.gv .stage2{display:grid;place-items:center;min-height:0}
+.gv .stage2{overflow:hidden}
+.gv .stage2 img{max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.gv .stage2 iframe{width:min(100%,1100px);height:calc(100dvh - 190px);border:0;border-radius:10px;background:#000}
+.gv .bot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.gv .bot a{background:var(--gold);color:#1A2622;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:10px 26px;border-radius:999px;font-weight:800}
+.gv .tip{width:100%;text-align:center;font-size:14px;color:var(--mute)}
+.admv .card{padding:20px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(232,199,122,.3);margin-bottom:20px}
+.admv h2{font-size:clamp(26px,3vw,38px);font-weight:900;margin-bottom:6px}
+.admv .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.admv input[type=password],.admv select{min-height:52px;border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);font-size:18px}
+.admv select option{background:#073A3E}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;padding:28px 16px;border:2px dashed rgba(232,199,122,.6);border-radius:20px;cursor:pointer;color:var(--mute);margin-top:12px}
+.drop.over{background:rgba(232,199,122,.12)}
+.drop b{color:var(--ink);font-size:18px}
+#upLog{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+#upLog li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
+#upLog .ok{color:#A6E6C9}#upLog .er{color:#F6B4A5}
+.admMsg{min-height:1.5em;margin-top:8px;font-weight:700;color:#F6B4A5}
+.del{background:rgba(246,180,165,.12);border:1.5px solid rgba(246,180,165,.5);color:#F6D2C8}
+.del.sure{background:#B4412C;color:#fff;border-color:#B4412C}
+@media(max-width:820px){.gtop{grid-template-columns:1fr}.ggrid[data-c=phone]{grid-template-columns:repeat(2,minmax(0,1fr))}.ggrid[data-c=tablet]{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+</style>
+<section class="view galv" id="v-gallery" hidden>
+  <div class="gtop">
+    <div>
+      <div class="kick" data-t="gKick">حملة «يا مال العز» · برنامج «اعتزاز»</div>
+      <h2 data-t="gH">معرض المنتجات الاتصالية المعتمدة</h2>
+      <div class="about">
+        <p data-t="gA1">تجسيدًا لقيم التلاحم الوطني والتقدير المجتمعي، وإبرازًا لمكانة منسوبي وزارة الدفاع وأسرهم، تأتي حملة <b>«يا مال العز»</b> التي يطلقها برنامج <b>«اعتزاز»</b>؛ لترسيخ قيم الاعتزاز بالوطن، وتعزيز ثقافة الوفاء والعرفان لأبطال الوطن وأسرهم، تقديرًا لدورهم في خدمة الوطن وحماية أمنه.</p>
+        <p data-t="gA2">وتفعيلًا للحملة وفق توجيه الإدارة العامة للتعليم بالمنطقة الشرقية، نضع بين أيديكم التصاميم المعتمدة كما وردت، لتزيّن بها شاشاتكم وأجهزتكم.</p>
+      </div>
+    </div>
+    <div class="howto">
+      <h3 data-t="gHowH">كيف أستخدمها؟</h3>
+      <ol>
+        <li data-t="gHow1">اختر القسم المناسب لجهازك.</li>
+        <li data-t="gHow2">اضغط «تنزيل» لتحصل على الملف الأصلي كما هو.</li>
+        <li data-t="gHow3">في الجوال: افتح المعاينة واضغط مطوّلًا على التصميم ثم «حفظ الصورة»، وعيّنه خلفية من الإعدادات.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="gtabs" role="tablist" id="gTabs"></div>
+  <div class="ggrid" id="gGrid" role="tabpanel"></div>
+  <div class="act" style="margin-top:28px;justify-content:center;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" data-go="welcome" data-t="home">→ الرئيسية</button><button class="ghost" data-go="wall" data-t="browse">تصفّح الجدارية</button></div>
+</section>
+
+<section class="view admv" id="v-admin" hidden>
+  <div class="card" id="aLogin">
+    <h2>إدارة المعرض</h2>
+    <p class="hint">للمسؤولة فقط: أدخلي الرمز لرفع التصاميم المعتمدة أو حذفها.</p>
+    <div class="row"><input type="password" id="aPin" inputmode="numeric" autocomplete="off" aria-label="الرمز" placeholder="الرمز" dir="ltr"><button class="btn" id="aIn">دخول</button><button class="ghost" data-go="gallery">المعرض</button></div>
+    <div class="admMsg" id="aErr" role="status"></div>
+  </div>
+  <div id="aPanel" hidden>
+    <div class="card">
+      <h2>رفع التصاميم المعتمدة</h2>
+      <p class="hint">تُحفظ الملفات كما هي دون أي تعديل، وتظهر للزوار مباشرة. الصيغ: PNG وJPG وWEBP وMP4 وPDF.</p>
+      <div class="row"><label style="display:flex;flex-direction:column;gap:6px;font-weight:700">القسم<select id="aCat"></select></label></div>
+      <label class="drop" id="aDrop"><input type="file" id="aFile" multiple accept="image/png,image/jpeg,image/webp,video/mp4,application/pdf" hidden><b>اضغطي لاختيار الملفات</b><span>أو اسحبيها وأفلتيها هنا · يمكن اختيار عدة ملفات</span></label>
+      <ul id="upLog"></ul>
+      <p class="hint" style="font-size:14px;margin-top:12px">الملفات الأكبر من 30 ميجابايت (مثل مقاطع الشاشات الطويلة): ارفعيها مباشرة من تطبيق Google Drive إلى مجلد «معرض يا مال العز - المنتجات الاتصالية المعتمدة» داخل القسم المناسب، وستظهر هنا خلال دقيقة.</p>
+    </div>
+    <div class="card">
+      <h2>التصاميم الحالية</h2>
+      <div class="gtabs" id="aTabs" role="tablist"></div>
+      <div class="ggrid" id="aGrid"></div>
+      <div class="row" style="margin-top:20px"><button class="ghost" id="aOut">خروج</button><button class="ghost" data-go="gallery">عرض المعرض كما يراه الزوار</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="gv" id="gv" role="dialog" aria-modal="true" aria-labelledby="gvT">
+  <div class="bar"><div class="ttl" id="gvT"></div><div class="gacts"><button class="ghost" id="gvP" data-t="prev">السابقة</button><button class="ghost" id="gvN" data-t="next">التالية</button><button class="ghost" id="gvX" data-t="close">إغلاق</button></div></div>
+  <div class="stage2" id="gvS"></div>
+  <div class="bot"><a id="gvD" href="#" target="_blank" rel="noopener" data-t="gDl">تنزيل الملف الأصلي</a><div class="tip" data-t="gTip">على الجوال: اضغط مطوّلًا على التصميم واختر «حفظ الصورة».</div></div>
+</div>
+
 </main>
 
 <style>
@@ -236,12 +357,13 @@ const fs=n=>n>100?15:n>60?17:n>30?20:23;
 $('bg').innerHTML=Array.from({length:70},(_,i)=>'<i style="top:'+((i*37)%100)+'%;left:'+((i*61)%100)+'%;animation-delay:'+(i%7)*.6+'s"></i>').join('');
 
 /* views */
-const V=['welcome','write','wall'];
+const V=['welcome','write','wall','gallery','admin'];
 function show(){
   let v=location.hash.slice(1);if(!V.includes(v))v='welcome';
   V.forEach(x=>{const el=$('v-'+x);if(x===v){el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')))}else{el.hidden=true;el.classList.remove('in')}});
   if(v!=='wall'){closeRead();stopTour()}
   if(v==='write'){$('pv').classList.remove('fly');prev()}
+  if(v==='gallery'||v==='admin')galShow(v);
   window.scrollTo({top:0});
 }
 const go=v=>{if(location.hash==='#'+v)show();else location.hash=v};
@@ -331,6 +453,119 @@ function applyLang(){
   setKind(kind);renderAll();if($('ov').classList.contains('on')&&cur>=0)openRead(cur);
 }
 $('lang').addEventListener('click',()=>{L=L==='en'?'ar':'en';try{localStorage.setItem('wall_lang',L)}catch(e){}applyLang()});
+/* ===== معرض المنتجات الاتصالية المعتمدة ===== */
+Object.assign(D.en,{gKick:'“Ya Mal Al-Ezz” campaign · “Eatizaz” program',gH:'Gallery of Approved Campaign Materials',
+ gA1:'Embodying the values of national solidarity and social appreciation, and highlighting the standing of Ministry of Defense personnel and their families, the <b>“Ya Mal Al-Ezz”</b> campaign launched by the <b>“Eatizaz”</b> program aims to instil pride in the nation and strengthen a culture of loyalty and gratitude toward the nation’s heroes and their families, in appreciation of their role in serving the nation and protecting its security.',
+ gA2:'In activating the campaign as directed by the General Administration of Education in the Eastern Province, we offer you the approved designs exactly as issued, to use on your screens and devices.',
+ gHowH:'How to use them',gHow1:'Choose the section that matches your device.',gHow2:'Tap “Download” to get the original file as is.',gHow3:'On a phone: open the preview, press and hold the design, choose “Save Image”, then set it as your wallpaper from Settings.',
+ gDl:'Download original file',gTip:'On a phone: press and hold the design and choose “Save Image”.',gal:'Approved designs'});
+const GC=[
+ {k:'screens',ar:'الشاشات الداخلية',en:'Indoor screens',i:'<rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>'},
+ {k:'phone',ar:'خلفيات الهواتف',en:'Phone wallpapers',i:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>'},
+ {k:'desktop',ar:'شاشات الأجهزة المكتبية',en:'Desktop screens',i:'<rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M9 21l1-6M15 21l-1-6M7 21h10"/>'},
+ {k:'tablet',ar:'الأجهزة اللوحية',en:'Tablets',i:'<rect x="4" y="2" width="16" height="20" rx="2.5"/><circle cx="12" cy="18.5" r=".6"/>'}];
+const GT={ar:{loading:'جاري تحميل التصاميم…',empty:'لم تُضف تصاميم إلى هذا القسم بعد.',net:'تعذّر تحميل التصاميم، تحقّق من الاتصال.',dl:'تنزيل',pv:'معاينة',video:'فيديو',pdf:'PDF'},
+ en:{loading:'Loading designs…',empty:'No designs have been added to this section yet.',net:'Could not load designs. Please check your connection.',dl:'Download',pv:'Preview',video:'Video',pdf:'PDF'}};
+const gt=k=>GT[L][k];
+let gal=null,gCat='screens',aCat='screens',gList=[],gIdx=-1,aPinV='',galLoading=null;
+const gthumb=(id,w)=>'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w'+w;
+const gfull=id=>'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=s0';
+const gdl=id=>'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download';
+const gprev=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
+const kindOf=m=>/^video\//.test(m)?'video':m==='application/pdf'?'pdf':'img';
+const dimTxt=d=>d?d.replace('x',' × '):'';
+const DEF_AR={screens:'16/9',desktop:'16/9',tablet:'3/4',phone:'9/19.5'};
+function loadGal(force){
+  if(galLoading&&!force)return galLoading;
+  galLoading=fetch(API+'?action=gallery&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok===false)throw 0;gal=j;return j}).catch(e=>{galLoading=null;throw e});
+  return galLoading;
+}
+function tabs(el,cur,admin){
+  el.innerHTML=GC.map(c=>{const n=gal&&gal[c.k]?gal[c.k].length:'';return '<button role="tab" data-gc="'+c.k+'" aria-selected="'+(c.k===cur)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+c.i+'</svg>'+(admin||L==='ar'?c.ar:c.en)+(n!==''?' <span class="n">('+n+')</span>':'')+'</button>'}).join('');
+}
+function cardHTML(it,c,admin,i){
+  const k=kindOf(it.mime);
+  const tag=k==='video'?'<span class="tag">'+(admin?'فيديو':gt('video'))+'</span>':k==='pdf'?'<span class="tag">PDF</span>':'';
+  const alt=(admin||L==='ar'?'تصميم معتمد: ':'Approved design: ')+it.name;
+  return '<div class="gcard"><button class="dev" data-c="'+c+'" data-i="'+i+'" aria-label="'+esc(alt)+'"><div class="ph" style="--ar:'+(it.dim?it.dim.replace('x','/'):DEF_AR[c])+'"><img loading="lazy" src="'+gthumb(it.id,700)+'" alt="'+esc(alt)+'" style="width:100%;height:100%"></div>'+tag+'</button>'
+   +'<div class="gmeta">'+esc(dimTxt(it.dim))+'</div>'
+   +'<div class="gacts">'+(admin?'<button class="del" data-del="'+esc(it.id)+'">حذف</button>':'<button class="ghost" data-i="'+i+'">'+gt('pv')+'</button><a href="'+gdl(it.id)+'" target="_blank" rel="noopener">'+gt('dl')+'</a>')+'</div></div>';
+}
+function fixAspect(root){
+  root.querySelectorAll('.dev img').forEach(im=>{const set=()=>{if(im.naturalWidth){const ph=im.parentNode;ph.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);const m=im.closest('.gcard').querySelector('.gmeta');if(m&&!m.textContent)m.dataset.r='1'}};if(im.complete)set();else im.addEventListener('load',set,{once:true})});
+}
+function renderGal(){
+  tabs($('gTabs'),gCat,false);
+  const g=$('gGrid');g.dataset.c=gCat;
+  if(!gal){g.innerHTML='<div class="gempty">'+gt('loading')+'</div>';return}
+  gList=gal[gCat]||[];
+  g.innerHTML=gList.length?gList.map((it,i)=>cardHTML(it,gCat,false,i)).join(''):'<div class="gempty">'+gt('empty')+'</div>';
+  fixAspect(g);
+}
+function renderAdm(){
+  tabs($('aTabs'),aCat,true);
+  const g=$('aGrid');g.dataset.c=aCat;
+  if(!gal){g.innerHTML='<div class="gempty">جاري التحميل…</div>';return}
+  const l=gal[aCat]||[];
+  g.innerHTML=l.length?l.map((it,i)=>cardHTML(it,aCat,true,i)).join(''):'<div class="gempty">لا توجد تصاميم في هذا القسم.</div>';
+  fixAspect(g);
+}
+function galShow(v){
+  if(v==='gallery'){renderGal();loadGal().then(renderGal).catch(()=>{if(!gal)$('gGrid').innerHTML='<div class="gempty">'+gt('net')+'</div>'})}
+  if(v==='admin'){try{aPinV=sessionStorage.getItem('gal_pin')||''}catch(e){}$('aLogin').hidden=!!aPinV;$('aPanel').hidden=!aPinV;if(aPinV){renderAdm();loadGal().then(renderAdm).catch(()=>{})}}
+}
+$('gTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(b){gCat=b.dataset.gc;renderGal()}});
+$('aTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(b){aCat=b.dataset.gc;$('aCat').value=aCat;renderAdm()}});
+$('gGrid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openGal(+b.dataset.i)});
+/* المعاينة: يُعرض الملف الأصلي بمقاسه الكامل */
+let gvLast=null;
+function openGal(i){
+  if(!gList.length)return;gIdx=(i+gList.length)%gList.length;const it=gList[gIdx],k=kindOf(it.mime);
+  const c=GC.find(x=>x.k===gCat);
+  $('gvT').innerHTML=esc(L==='ar'?c.ar:c.en)+'<small id="gvDim">'+esc(dimTxt(it.dim))+'</small>';
+  $('gvS').innerHTML=k==='img'?'<img src="'+gfull(it.id)+'" alt="'+esc(it.name)+'">':'<iframe src="'+gprev(it.id)+'" allow="autoplay" title="'+esc(it.name)+'"></iframe>';
+  const im=$('gvS').querySelector('img');if(im)im.addEventListener('load',()=>{$('gvDim').textContent=im.naturalWidth+' × '+im.naturalHeight},{once:true});
+  $('gvD').href=gdl(it.id);$('gvP').hidden=$('gvN').hidden=gList.length<2;
+  if(!$('gv').classList.contains('on')){gvLast=document.activeElement;$('gv').classList.add('on');document.body.style.overflow='hidden';$('gvX').focus()}
+}
+function closeGal(){if(!$('gv').classList.contains('on'))return;$('gv').classList.remove('on');$('gvS').innerHTML='';document.body.style.overflow='';if(gvLast)gvLast.focus()}
+$('gvX').addEventListener('click',closeGal);
+$('gvP').addEventListener('click',()=>openGal(gIdx+(L==='ar'?1:-1)));
+$('gvN').addEventListener('click',()=>openGal(gIdx+(L==='ar'?-1:1)));
+document.addEventListener('keydown',e=>{if(!$('gv').classList.contains('on'))return;if(e.key==='Escape')closeGal();if(e.key==='ArrowLeft')openGal(gIdx+1);if(e.key==='ArrowRight')openGal(gIdx-1)});
+addEventListener('hashchange',closeGal);
+/* الإدارة */
+$('aCat').innerHTML=GC.map(c=>'<option value="'+c.k+'">'+c.ar+'</option>').join('');
+async function post(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const j=await r.json();if(!j.ok)throw new Error(j.error||'خطأ');return j}
+$('aIn').addEventListener('click',async()=>{const p=$('aPin').value.trim();if(!p)return;$('aErr').textContent='جاري التحقق…';try{await post({action:'check',pin:p});aPinV=p;try{sessionStorage.setItem('gal_pin',p)}catch(e){}$('aErr').textContent='';$('aPin').value='';galShow('admin')}catch(e){$('aErr').textContent=e.message||'تعذّر الاتصال'}});
+$('aPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('aIn').click()});
+$('aOut').addEventListener('click',()=>{aPinV='';try{sessionStorage.removeItem('gal_pin')}catch(e){}galShow('admin')});
+$('aCat').addEventListener('change',()=>{aCat=$('aCat').value;renderAdm()});
+const readB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const imgDim=f=>new Promise(ok=>{if(!/^image\//.test(f.type))return ok('');const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{ok(i.naturalWidth+'x'+i.naturalHeight);URL.revokeObjectURL(u)};i.onerror=()=>ok('');i.src=u});
+async function upload(files){
+  const cat=$('aCat').value,log=$('upLog');
+  for(const f of files){
+    const li=document.createElement('li');li.innerHTML='<span>'+esc(f.name)+'</span><span>جاري الرفع…</span>';log.prepend(li);const st=li.lastChild;
+    if(!/^(image\/(png|jpeg|webp)|video\/mp4|application\/pdf)$/.test(f.type)){st.textContent='صيغة غير مدعومة';st.className='er';continue}
+    if(f.size>30*1024*1024){st.textContent='أكبر من 30MB — ارفعيه من Drive';st.className='er';continue}
+    try{const [data,dim]=await Promise.all([readB64(f),imgDim(f)]);await post({action:'upload',pin:aPinV,cat,name:f.name,mime:f.type,dim,data});st.textContent='تم ✓';st.className='ok'}
+    catch(e){st.textContent=e.message||'تعذّر الرفع';st.className='er';if(/الرمز|محاولات/.test(e.message||'')){$('aOut').click();return}}
+  }
+  aCat=cat;await loadGal(true).catch(()=>{});renderAdm();
+}
+$('aFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)upload(fs)});
+const dz=$('aDrop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>{const fs=[...e.dataTransfer.files];if(fs.length)upload(fs)});
+$('aGrid').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='تأكيد الحذف';setTimeout(()=>{if(b.isConnected&&!b.disabled){b.classList.remove('sure');b.textContent='حذف'}},4000);return}
+  b.disabled=true;b.textContent='جاري الحذف…';
+  try{await post({action:'delete',pin:aPinV,id:b.dataset.del});await loadGal(true);renderAdm()}catch(err){b.disabled=false;b.textContent=err.message||'تعذّر';}
+});
+$('lang').addEventListener('click',()=>setTimeout(()=>{renderGal();if($('gv').classList.contains('on'))openGal(gIdx)},0));
+
 function eqName(){const a=$('acAr'),e=$('acEn');e.style.letterSpacing='0px';const d=a.getBoundingClientRect().width-e.getBoundingClientRect().width;e.style.letterSpacing=Math.max(0,d/e.textContent.length)+'px'}
 applyLang();show();eqName();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqName);
 mode(T('load'));load();setInterval(()=>{if(document.visibilityState==='visible')load()},45000+Math.floor(Math.random()*15000));
